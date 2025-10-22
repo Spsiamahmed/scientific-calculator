@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+  <!-- Title Tag -->
+  <title>Scientific Calculator - SP Siam Ahmed</title>
+
+  <!-- Meta Description -->
+  <meta name="description" content="A responsive and user-friendly scientific calculator built with HTML, CSS, and JavaScript. Ideal for students, engineers, and professionals.">
+
+  <!-- Meta Keywords -->
+  <meta name="keywords" content="scientific calculator, online calculator, JavaScript calculator, SP Siam Ahmed, web development">
+
+  <!-- Robots Meta Tag -->
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:title" content="Scientific Calculator - SP Siam Ahmed">
+  <meta property="og:description" content="A responsive and user-friendly scientific calculator built with HTML, CSS, and JavaScript. Ideal for students, engineers, and professionals.">
+  <meta property="og:image" content="URL_to_your_image.jpg">
+  <meta property="og:url" content="https://github.com/yourusername/scientific-calculator">
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:title" content="Scientific Calculator - SP Siam Ahmed">
+  <meta name="twitter:description" content="A responsive and user-friendly scientific calculator built with HTML, CSS, and JavaScript. Ideal for students, engineers, and professionals.">
+  <meta name="twitter:image" content="URL_to_your_image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+   
+  
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .header h3 {
+            font-size: 1.4rem;
+            color: #2d3748;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .display {
+            background: #2d3748;
+            color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+
+        .previous-operand {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            min-height: 1.2rem;
+        }
+
+        .current-operand {
+            font-size: 2rem;
+            font-weight: 500;
+            min-height: 2.4rem;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            background: #f7fafc;
+            color: #2d3748;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .operator {
+            background: #667eea;
+            color: white;
+        }
+
+        .operator:hover {
+            background: #5568d3;
+        }
+
+        .function {
+            background: #48bb78;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .function:hover {
+            background: #38a169;
+        }
+
+        .equals {
+            background: #f56565;
+            color: white;
+            grid-column: span 2;
+        }
+
+        .equals:hover {
+            background: #e53e3e;
+        }
+
+        .clear {
+            background: #ed8936;
+            color: white;
+        }
+
+        .clear:hover {
+            background: #dd6b20;
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 480px) {
+            .calculator {
+                padding: 15px;
+            }
+
+            .header h3 {
+                font-size: 1.2rem;
+            }
+
+            .logo {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .subtitle {
+                font-size: 0.8rem;
+            }
+
+            .display {
+                padding: 15px;
+                min-height: 70px;
+            }
+
+            .current-operand {
+                font-size: 1.5rem;
+            }
+
+            .previous-operand {
+                font-size: 0.9rem;
+            }
+
+            button {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+
+            .function {
+                font-size: 0.8rem;
+            }
+
+            .buttons {
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            button {
+                padding: 12px;
+                font-size: 0.85rem;
+            }
+
+            .function {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="header">
+            <div class="logo">SP</div>
+            <h3>Sp Siam Ahmed</h3>
+        </div>
+        <div class="subtitle">Scientific Calculator</div>
+        <div class="display">
+            <div class="previous-operand" id="previousOperand"></div>
+            <div class="current-operand" id="currentOperand">0</div>
+        </div>
+        <div class="buttons">
+            <button class="function" onclick="calculator.addFunction('sin(')">sin</button>
+            <button class="function" onclick="calculator.addFunction('cos(')">cos</button>
+            <button class="function" onclick="calculator.addFunction('tan(')">tan</button>
+            <button class="function" onclick="calculator.addFunction('log(')">log</button>
+            <button class="function" onclick="calculator.addFunction('ln(')">ln</button>
+            
+            <button class="function" onclick="calculator.addFunction('sqrt(')">√</button>
+            <button class="function" onclick="calculator.power()">x²</button>
+            <button class="function" onclick="calculator.addOperator('^')">xʸ</button>
+            <button class="function" onclick="calculator.addNumber('(')">(</button>
+            <button class="function" onclick="calculator.addNumber(')')">)</button>
+            
+            <button class="clear" onclick="calculator.clear()">AC</button>
+            <button class="clear" onclick="calculator.delete()">DEL</button>
+            <button class="operator" onclick="calculator.addOperator('/')">÷</button>
+            <button class="operator" onclick="calculator.addOperator('*')">×</button>
+            <button class="function" onclick="calculator.addConstant('pi')">π</button>
+            
+            <button onclick="calculator.addNumber('7')">7</button>
+            <button onclick="calculator.addNumber('8')">8</button>
+            <button onclick="calculator.addNumber('9')">9</button>
+            <button class="operator" onclick="calculator.addOperator('-')">−</button>
+            <button class="function" onclick="calculator.addConstant('e')">e</button>
+            
+            <button onclick="calculator.addNumber('4')">4</button>
+            <button onclick="calculator.addNumber('5')">5</button>
+            <button onclick="calculator.addNumber('6')">6</button>
+            <button class="operator" onclick="calculator.addOperator('+')">+</button>
+            <button class="function" onclick="calculator.factorial()">n!</button>
+            
+            <button onclick="calculator.addNumber('1')">1</button>
+            <button onclick="calculator.addNumber('2')">2</button>
+            <button onclick="calculator.addNumber('3')">3</button>
+            <button class="operator" onclick="calculator.addOperator('%')">%</button>
+            <button class="function" onclick="calculator.negate()">±</button>
+            
+            <button class="span-2" onclick="calculator.addNumber('0')">0</button>
+            <button onclick="calculator.addNumber('.')">.</button>
+            <button class="equals span-2" onclick="calculator.calculate()">=</button>
+        </div>
+        <div class="copyright">©spsiamahmed</div>
+    </div>
+
+    <script>
+        class Calculator {
+            constructor() {
+                this.currentOperand = '';
+                this.previousOperand = '';
+                this.operation = null;
+                this.updateDisplay();
+            }
+
+            addNumber(number) {
+                if (number === '.' && this.currentOperand.includes('.')) return;
+                this.currentOperand += number;
+                this.updateDisplay();
+            }
+
+            addOperator(operator) {
+                if (this.currentOperand === '' && this.previousOperand === '') return;
+                if (this.currentOperand === '' && operator !== '-') return;
+                
+                this.currentOperand += ' ' + operator + ' ';
+                this.updateDisplay();
+            }
+
+            addFunction(func) {
+                this.currentOperand += func;
+                this.updateDisplay();
+            }
+
+            addConstant(constant) {
+                if (constant === 'pi') {
+                    this.currentOperand += Math.PI;
+                } else if (constant === 'e') {
+                    this.currentOperand += Math.E;
+                }
+                this.updateDisplay();
+            }
+
+            power() {
+                if (this.currentOperand === '') return;
+                this.currentOperand += '^2';
+                this.updateDisplay();
+            }
+
+            factorial() {
+                if (this.currentOperand === '') return;
+                try {
+                    const num = parseFloat(this.currentOperand);
+                    if (num < 0 || !Number.isInteger(num)) {
+                        throw new Error('Invalid factorial');
+                    }
+                    let result = 1;
+                    for (let i = 2; i <= num; i++) {
+                        result *= i;
+                    }
+                    this.previousOperand = this.currentOperand + '!';
+                    this.currentOperand = result.toString();
+                } catch (e) {
+                    this.currentOperand = 'Error';
+                }
+                this.updateDisplay();
+            }
+
+            negate() {
+                if (this.currentOperand === '') return;
+                if (this.currentOperand.startsWith('-')) {
+                    this.currentOperand = this.currentOperand.slice(1);
+                } else {
+                    this.currentOperand = '-' + this.currentOperand;
+                }
+                this.updateDisplay();
+            }
+
+            clear() {
+                this.currentOperand = '';
+                this.previousOperand = '';
+                this.updateDisplay();
+            }
+
+            delete() {
+                this.currentOperand = this.currentOperand.slice(0, -1);
+                this.updateDisplay();
+            }
+
+            calculate() {
+                try {
+                    this.previousOperand = this.currentOperand;
+                    let expression = this.currentOperand;
+                    
+                    // Replace operators for evaluation
+                    expression = expression.replace(/×/g, '*');
+                    expression = expression.replace(/÷/g, '/');
+                    expression = expression.replace(/−/g, '-');
+                    
+                    // Handle scientific functions
+                    expression = expression.replace(/sin\(/g, 'Math.sin(');
+                    expression = expression.replace(/cos\(/g, 'Math.cos(');
+                    expression = expression.replace(/tan\(/g, 'Math.tan(');
+                    expression = expression.replace(/log\(/g, 'Math.log10(');
+                    expression = expression.replace(/ln\(/g, 'Math.log(');
+                    expression = expression.replace(/sqrt\(/g, 'Math.sqrt(');
+                    expression = expression.replace(/\^/g, '**');
+                    
+                    const result = eval(expression);
+                    
+                    if (!isFinite(result)) {
+                        throw new Error('Math Error');
+                    }
+                    
+                    this.currentOperand = Math.round(result * 1000000000) / 1000000000;
+                    this.currentOperand = this.currentOperand.toString();
+                } catch (e) {
+                    this.currentOperand = 'Error';
+                }
+                this.updateDisplay();
+            }
+
+            updateDisplay() {
+                document.getElementById('currentOperand').textContent = this.currentOperand || '0';
+                document.getElementById('previousOperand').textContent = this.previousOperand;
+            }
+        }
+
+        const calculator = new Calculator();
+    </script>
+</body>
+      </html>
